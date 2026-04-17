@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lab2.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25">
+
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="150"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Pobieranie danych z API VIES"
+                   Style="{StaticResource Headline}"
+                   HorizontalOptions="Center" />
+
+            <Entry x:Name="CountryEntry" 
+                   Placeholder="Kod kraju (np. PL)" 
+                   Text="PL" />
+
+            <Entry x:Name="VatEntry" 
+                   Placeholder="Numer VAT ID" 
+                   Text="5260309174" />
+
+            <Button x:Name="FetchBtn"
+                    Text="Pobierz dane"
+                    Clicked="OnCounterClicked"
+                    HorizontalOptions="Fill" />
+            <Button x:Name="SortBtn"
+                     Text="Sortuj alfabetycznie"
+                     Clicked="OnSortClicked"
+                     BackgroundColor="DarkSlateBlue"
+                     HorizontalOptions="Fill" />
+
+            <BoxView HeightRequest="1" Color="Gray" HorizontalOptions="Fill" />
+
+            <Label Text="Odpowiedź z API:" FontAttributes="Bold" />
+
+            <Editor x:Name="ResultDisplay"
+                    Placeholder="Tutaj pojawi się wynik..."
+                    HeightRequest="250"
+                    IsReadOnly="True"
+                    AutoSize="TextChanges" />
+
+            <Label Text="Zapisane firmy w bazie:" 
+                   FontAttributes="Bold" 
+                   Margin="0,10,0,0" />
+
+            <ListView x:Name="VatListView" HeightRequest="250" Margin="0,10,0,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <VerticalStackLayout Padding="10">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding VatNumber, StringFormat='NIP: {0}'}" TextColor="Gray" />
+                                <Label Text="{Binding Address}" FontSize="12" />
+                                <Label Text="{Binding SavedAt, StringFormat='Zapisano: {0:dd.MM.yyyy HH:mm}'}"  FontSize="10" TextColor="Silver" />
+                            </VerticalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
